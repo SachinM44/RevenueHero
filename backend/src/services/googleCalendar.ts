@@ -63,15 +63,13 @@ export class GoogleCalendarService {
   }
 
   async checkAvailability(
+    user: any,
     emails: string[],
     timeMin: string,
     timeMax: string
   ): Promise<{ [email: string]: AvailabilitySlot[] }> {
     try {
-      const calendar = await this.getCalendarClient({ 
-        accessToken: process.env.GOOGLE_ACCESS_TOKEN,
-        refreshToken: process.env.GOOGLE_REFRESH_TOKEN 
-      });
+      const calendar = await this.getCalendarClient(user);
 
       const response = await calendar.freebusy.query({
         requestBody: {

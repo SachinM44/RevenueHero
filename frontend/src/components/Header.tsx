@@ -6,38 +6,71 @@ export const Header: React.FC = () => {
   const { user, logout } = useAuth();
 
   return (
-    <header className="bg-white shadow-sm border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="flex items-center">
-            <div className="flex-shrink-0 flex items-center">
-              <Calendar className="h-8 w-8 text-blue-600" />
-              <span className="ml-2 text-xl font-bold text-gray-900">
+    <header style={{ 
+      backgroundColor: 'white', 
+      boxShadow: '0 1px 2px 0 rgba(0, 0, 0, 0.05)', 
+      borderBottom: '1px solid #e5e7eb' 
+    }}>
+      <div style={{ 
+        maxWidth: '80rem', 
+        marginLeft: 'auto', 
+        marginRight: 'auto', 
+        paddingLeft: '1rem', 
+        paddingRight: '1rem' 
+      }}>
+        <div style={{ 
+          display: 'flex', 
+          justifyContent: 'space-between', 
+          alignItems: 'center', 
+          height: '4rem' 
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center' }}>
+            <div style={{ flexShrink: 0, display: 'flex', alignItems: 'center' }}>
+              <Calendar style={{ height: '2rem', width: '2rem', color: '#2563eb' }} />
+              <span style={{ 
+                marginLeft: '0.5rem', 
+                fontSize: '1.25rem', 
+                fontWeight: 'bold', 
+                color: '#111827' 
+              }}>
                 Meeting Follow-Up
               </span>
             </div>
           </div>
 
-          <div className="flex items-center space-x-4">
-            <div className="flex items-center space-x-3">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               {user?.picture && (
                 <img
-                  className="h-8 w-8 rounded-full"
+                  style={{ height: '2rem', width: '2rem', borderRadius: '9999px' }}
                   src={user.picture}
                   alt={user.name}
                 />
               )}
-              <div className="hidden md:block">
-                <p className="text-sm font-medium text-gray-900">{user?.name}</p>
-                <p className="text-xs text-gray-500">{user?.email}</p>
+              <div className="user-info" style={{ display: 'none' }}>
+                <p style={{ fontSize: '0.875rem', fontWeight: 500, color: '#111827' }}>{user?.name}</p>
+                <p style={{ fontSize: '0.75rem', color: '#6b7280' }}>{user?.email}</p>
               </div>
             </div>
 
             <button
               onClick={logout}
-              className="inline-flex items-center px-3 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 transition-colors duration-200"
+              style={{ 
+                display: 'inline-flex', 
+                alignItems: 'center', 
+                padding: '0.5rem 0.75rem', 
+                border: '1px solid #d1d5db', 
+                borderRadius: '0.375rem', 
+                fontSize: '0.875rem', 
+                fontWeight: 500, 
+                color: '#374151', 
+                backgroundColor: 'white', 
+                transition: 'background-color 0.2s' 
+              }}
+              onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#f9fafb'}
+              onMouseOut={(e) => e.currentTarget.style.backgroundColor = 'white'}
             >
-              <LogOut className="h-4 w-4 mr-2" />
+              <LogOut style={{ height: '1rem', width: '1rem', marginRight: '0.5rem' }} />
               Sign out
             </button>
           </div>

@@ -16,31 +16,51 @@ export const MeetingList: React.FC<MeetingListProps> = ({
 }) => {
   if (meetings.length === 0) {
     return (
-      <div className="card p-8 text-center">
-        <Calendar className="h-12 w-12 text-gray-400 mx-auto mb-4" />
-        <p className="text-gray-500">No meetings found</p>
+      <div style={{
+        backgroundColor: 'white',
+        borderRadius: '12px',
+        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+        border: '1px solid #f3f4f6',
+        padding: '2rem',
+        textAlign: 'center'
+      }}>
+        <Calendar style={{
+          height: '3rem',
+          width: '3rem',
+          color: '#9ca3af',
+          margin: '0 auto 1rem auto'
+        }} />
+        <p style={{ color: '#6b7280' }}>No meetings found</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4">
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
       {meetings.map((meeting) => (
-        <div key={meeting.id} className="card p-6 hover:shadow-md transition-shadow duration-200">
-          <div className="flex items-start justify-between">
-            <div className="flex-1">
-              <div className="flex items-center space-x-2 mb-2">
-                <h3 className="text-lg font-semibold text-gray-900">
+        <div key={meeting.id} style={{
+          backgroundColor: 'white',
+          borderRadius: '12px',
+          boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
+          border: '1px solid #f3f4f6',
+          padding: '1.5rem',
+          transition: 'box-shadow 0.2s',
+          ':hover': { boxShadow: '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)' }
+        }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
+                <h3 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#111827' }}>
                   {meeting.title}
                 </h3>
                 {meeting.isFollowUpScheduled && (
-                  <CheckCircle2 className="h-5 w-5 text-green-500" />
+                  <CheckCircle2 style={{ height: '1.25rem', width: '1.25rem', color: '#10b981' }} />
                 )}
               </div>
 
-              <div className="space-y-2 mb-4">
-                <div className="flex items-center text-sm text-gray-600">
-                  <Clock className="h-4 w-4 mr-2" />
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', marginBottom: '1rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.875rem', color: '#4b5563' }}>
+                  <Clock style={{ height: '1rem', width: '1rem', marginRight: '0.5rem' }} />
                   <span>
                     {format(new Date(meeting.startTime), 'MMM d, yyyy')} at{' '}
                     {format(new Date(meeting.startTime), 'h:mm a')} -{' '}
@@ -49,20 +69,22 @@ export const MeetingList: React.FC<MeetingListProps> = ({
                 </div>
 
                 {meeting.location && (
-                  <div className="flex items-center text-sm text-gray-600">
-                    <MapPin className="h-4 w-4 mr-2" />
+                  <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.875rem', color: '#4b5563' }}>
+                    <MapPin style={{ height: '1rem', width: '1rem', marginRight: '0.5rem' }} />
                     <span>{meeting.location}</span>
                   </div>
                 )}
 
                 {meeting.meetingLink && (
-                  <div className="flex items-center text-sm text-gray-600">
-                    <Video className="h-4 w-4 mr-2" />
+                  <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.875rem', color: '#4b5563' }}>
+                    <Video style={{ height: '1rem', width: '1rem', marginRight: '0.5rem' }} />
                     <a
                       href={meeting.meetingLink}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-primary-600 hover:text-primary-700"
+                      style={{ color: '#2563eb', textDecoration: 'none' }}
+                      onMouseOver={(e) => e.currentTarget.style.color = '#1d4ed8'}
+                      onMouseOut={(e) => e.currentTarget.style.color = '#2563eb'}
                     >
                       Join meeting
                     </a>
@@ -70,8 +92,8 @@ export const MeetingList: React.FC<MeetingListProps> = ({
                 )}
 
                 {meeting.attendees.length > 0 && (
-                  <div className="flex items-center text-sm text-gray-600">
-                    <Users className="h-4 w-4 mr-2" />
+                  <div style={{ display: 'flex', alignItems: 'center', fontSize: '0.875rem', color: '#4b5563' }}>
+                    <Users style={{ height: '1rem', width: '1rem', marginRight: '0.5rem' }} />
                     <span>
                       {meeting.attendees.length} attendee{meeting.attendees.length !== 1 ? 's' : ''}
                     </span>
@@ -80,17 +102,35 @@ export const MeetingList: React.FC<MeetingListProps> = ({
               </div>
 
               {meeting.attendees.length > 0 && (
-                <div className="flex flex-wrap gap-2 mb-4">
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                   {meeting.attendees.slice(0, 3).map((attendee, index) => (
                     <span
                       key={index}
-                      className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        padding: '0.125rem 0.625rem',
+                        borderRadius: '9999px',
+                        fontSize: '0.75rem',
+                        fontWeight: 500,
+                        backgroundColor: '#f3f4f6',
+                        color: '#1f2937'
+                      }}
                     >
                       {attendee.displayName || attendee.email}
                     </span>
                   ))}
                   {meeting.attendees.length > 3 && (
-                    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                    <span style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      padding: '0.125rem 0.625rem',
+                      borderRadius: '9999px',
+                      fontSize: '0.75rem',
+                      fontWeight: 500,
+                      backgroundColor: '#f3f4f6',
+                      color: '#1f2937'
+                    }}>
                       +{meeting.attendees.length - 3} more
                     </span>
                   )}
@@ -98,15 +138,20 @@ export const MeetingList: React.FC<MeetingListProps> = ({
               )}
             </div>
 
-            <div className="flex flex-col items-end space-y-2">
+            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem' }}>
               <span
-                className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                  meeting.status === 'upcoming'
-                    ? 'bg-blue-100 text-blue-800'
-                    : meeting.status === 'ended'
-                    ? 'bg-gray-100 text-gray-800'
-                    : 'bg-green-100 text-green-800'
-                }`}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  padding: '0.125rem 0.625rem',
+                  borderRadius: '9999px',
+                  fontSize: '0.75rem',
+                  fontWeight: 500,
+                  backgroundColor: meeting.status === 'upcoming' ? '#dbeafe' : 
+                                  meeting.status === 'ended' ? '#f3f4f6' : '#dcfce7',
+                  color: meeting.status === 'upcoming' ? '#1e40af' : 
+                         meeting.status === 'ended' ? '#1f2937' : '#166534'
+                }}
               >
                 {meeting.status}
               </span>
@@ -114,14 +159,26 @@ export const MeetingList: React.FC<MeetingListProps> = ({
               {showEndButton && meeting.status === 'upcoming' && (
                 <button
                   onClick={() => onEndMeeting(meeting)}
-                  className="btn-primary text-sm"
+                  style={{
+                    backgroundColor: '#2563eb',
+                    color: 'white',
+                    fontWeight: 500,
+                    padding: '0.375rem 0.75rem',
+                    borderRadius: '0.375rem',
+                    border: 'none',
+                    cursor: 'pointer',
+                    fontSize: '0.875rem',
+                    transition: 'background-color 0.2s'
+                  }}
+                  onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#1d4ed8'}
+                  onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#2563eb'}
                 >
                   End Meeting
                 </button>
               )}
 
               {meeting.isFollowUpScheduled && (
-                <span className="text-xs text-green-600 font-medium">
+                <span style={{ fontSize: '0.75rem', color: '#10b981', fontWeight: 500 }}>
                   Follow-up scheduled
                 </span>
               )}

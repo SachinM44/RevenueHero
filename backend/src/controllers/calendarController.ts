@@ -122,6 +122,7 @@ export const checkAvailability = async (
 ): Promise<void> => {
   try {
     const { emails, timeMin, timeMax } = req.body;
+    const user = req.user;
 
     if (!emails || !Array.isArray(emails) || emails.length === 0) {
       throw createError('Attendee emails are required', 400);
@@ -132,6 +133,7 @@ export const checkAvailability = async (
     }
 
     const availability = await getGoogleCalendarService().checkAvailability(
+      user,
       emails,
       timeMin,
       timeMax

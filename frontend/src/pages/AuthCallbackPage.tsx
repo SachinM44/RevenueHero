@@ -20,10 +20,10 @@ export const AuthCallbackPage: React.FC = () => {
   }, [searchParams, login, navigate]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="text-center">
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundColor: '#f9fafb' }}>
+      <div style={{ textAlign: 'center' }}>
         <LoadingSpinner />
-        <p className="mt-4 text-gray-600">Completing sign in...</p>
+        <p style={{ marginTop: '1rem', color: '#4b5563' }}>Completing sign in...</p>
       </div>
     </div>
   );
