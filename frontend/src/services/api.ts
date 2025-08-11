@@ -76,3 +76,14 @@ export const meetingApi = {
     description?: string;
   }) => api.post<{ success: boolean; data: any }>('/calendar/meetings/follow-up', data)
 };
+
+export const aiApi = {
+  extractMeetingDetails: (input: string) =>
+    api.post<{ success: boolean; data: any }>('/ai/extract-meeting-details', { input }),
+  
+  convertTimeframe: (timeframe: string) =>
+    api.post<{ success: boolean; data: { timeMin: string; timeMax: string } }>('/ai/convert-timeframe', { timeframe }),
+  
+  extractFromConversation: (conversation: string) =>
+    api.post<{ success: boolean; data: any }>('/ai/extract-from-conversation', { conversation })
+};

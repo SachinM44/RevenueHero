@@ -6,6 +6,8 @@ import { MeetingList } from '../components/MeetingList';
 import { FollowUpModal } from '../components/FollowUpModal';
 import { Header } from '../components/Header';
 import { LoadingSpinner } from '../components/LoadingSpinner';
+import AIChatInterface from '../components/AIChatInterface';
+import AIChatButton from '../components/AIChatButton';
 import { Calendar, Clock, Users, CheckCircle } from 'lucide-react';
 
 export const DashboardPage: React.FC = () => {
@@ -13,6 +15,7 @@ export const DashboardPage: React.FC = () => {
   const { meetings, loading, endMeeting } = useMeetings();
   const [selectedMeeting, setSelectedMeeting] = useState<Meeting | null>(null);
   const [showFollowUpModal, setShowFollowUpModal] = useState(false);
+  const [showAIChat, setShowAIChat] = useState(false);
 
   const handleEndMeeting = async (meeting: Meeting) => {
     try {
@@ -27,6 +30,32 @@ export const DashboardPage: React.FC = () => {
   const handleFollowUpScheduled = () => {
     setShowFollowUpModal(false);
     setSelectedMeeting(null);
+  };
+
+  const handleAIScheduleMeeting = (data: {
+    attendees: string[];
+    start: string;
+    end: string;
+    title: string;
+    description?: string;
+  }) => {
+    // If we have a selected meeting, use it as the original meeting for follow-up
+    if (selectedMeeting) {
+      // Create follow-up using the API with the data from AI
+      const followUpData = {
+        originalMeetingId: selectedMeeting.id,
+        attendees: data.attendees,
+        start: data.start,
+        end: data.end,
+        title: data.title,
+        description: data.description
+      };
+      
+      // This would typically call the API service
+      // For now, just close the modal and reset state
+      setShowAIChat(false);
+      handleFollowUpScheduled();
+    }
   };
 
   const upcomingMeetings = meetings.filter(m => m.status === 'upcoming');
@@ -135,27 +164,35 @@ export const DashboardPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="dashboard-meetings-grid" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
-          <div>
-            <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#111827', marginBottom: '1rem' }}>
-              Upcoming Meetings
-            </h2>
-            <MeetingList
-              meetings={upcomingMeetings}
-              onEndMeeting={handleEndMeeting}
-              showEndButton={true}
-            />
-          </div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, color: '#111827' }}>
+            Your Meetings
+          </h2>
+        </div>
 
-          <div>
-            <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#111827', marginBottom: '1rem' }}>
-              Recent Meetings
-            </h2>
-            <MeetingList
-              meetings={endedMeetings.slice(0, 5)}
-              onEndMeeting={() => {}}
-              showEndButton={false}
-            />
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
+          <div className="dashboard-meetings-grid" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: '2rem' }}>
+            <div>
+              <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#111827', marginBottom: '1rem' }}>
+                Upcoming Meetings
+              </h2>
+              <MeetingList
+                meetings={upcomingMeetings}
+                onEndMeeting={handleEndMeeting}
+                showEndButton={true}
+              />
+            </div>
+
+            <div>
+              <h2 style={{ fontSize: '1.125rem', fontWeight: 600, color: '#111827', marginBottom: '1rem' }}>
+                Recent Meetings
+              </h2>
+              <MeetingList
+                meetings={endedMeetings.slice(0, 5)}
+                onEndMeeting={() => {}}
+                showEndButton={false}
+              />
+            </div>
           </div>
         </div>
       </main>
@@ -167,6 +204,18 @@ export const DashboardPage: React.FC = () => {
           onFollowUpScheduled={handleFollowUpScheduled}
         />
       )}
+
+      <AIChatButton 
+        onClick={() => setShowAIChat(true)} 
+        isOpen={showAIChat} 
+      />
+      
+      <AIChatInterface 
+        onScheduleMeeting={handleAIScheduleMeeting} 
+        onClose={() => setShowAIChat(false)}
+        isOpen={showAIChat}
+        selectedMeeting={selectedMeeting}
+      />
     </div>
   );
 };
